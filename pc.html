@@ -196,39 +196,6 @@ background:var(--glass);border:var(--rim);border-radius:8px;box-shadow:var(--shi
 @media(orientation:portrait){.handheld #hud{--joyB:calc(var(--sz) + max(65px,10vh))}.handheld #hud #loadout{bottom:1vh;left:50%;transform:translateX(-50%)}}
 @media(orientation:landscape) and (max-height:430px){.handheld #hud #loadout{gap:2px;bottom:1vh}.handheld #hud #loadout>div{height:18px;width:18px;font-size:8px}.handheld #hud #loadout svg{width:14px;height:14px}}
 #rotateMask{display:none!important}
-/* --- TRUE FORCED-LANDSCAPE 90-DEGREE LOCK (Works even when iOS/Android Portrait Lock is ON!) --- */
-html[data-phone].rot90{width:100%;height:100%;overflow:hidden}
-html[data-phone].rot90 body{position:fixed!important;top:0!important;left:100vw!important;width:100vh!important;height:100vw!important;transform-origin:0 0!important;transform:rotate(90deg)!important;overflow:hidden!important}
-html[data-phone].rot90 :is(.full,#world,#ink,#cosmos,#home,#hud,#modal,#tools){position:absolute!important}
-html[data-phone].rot90 #tools{right:20px!important;top:12px!important}
-html[data-phone].rot90 .handheld #hud{--sz:clamp(54px,14.5vw,76px);--joyX:calc(var(--sz) + 26px);--joyB:calc(var(--sz) + 20px)}
-html[data-phone].rot90 #home .stats,html[data-phone].rot90 #home #tag,html[data-phone].rot90 #home .subtitle,html[data-phone].rot90 #home #bay .mc-route{display:none!important}
-html[data-phone].rot90 #home .bar{top:10px!important;left:22px!important;font-size:13px!important}
-html[data-phone].rot90 #home #intro{top:22px!important;right:20px!important;bottom:68px!important;left:20px!important;transform:none!important;width:auto!important;gap:4px!important}
-html[data-phone].rot90 #home h1{font-size:17px!important;letter-spacing:.16em!important}
-html[data-phone].rot90 #home #bay{height:clamp(145px,49%,202px)!important;width:min(94%,790px)!important;gap:12px!important}
-html[data-phone].rot90 #home #bay .mc-top{left:10px;right:10px;top:7px}
-html[data-phone].rot90 #home #bay .mc-top small,html[data-phone].rot90 #home #bay .mc-role{font-size:10.5px!important}
-html[data-phone].rot90 #home #bay .mc-bot{left:11px;right:12px;bottom:8px}
-html[data-phone].rot90 #home #bay .mc-en{font-size:14px!important;letter-spacing:.12em}
-html[data-phone].rot90 #home #bay .mc-cn-row h3{font-size:15px!important;letter-spacing:.14em}
-html[data-phone].rot90 #home #intro .actions{bottom:14px!important;width:min(92%,720px)!important;gap:10px!important;z-index:20!important}
-html[data-phone].rot90 #home #intro .actions button{height:42px!important;font-size:14px!important;letter-spacing:.14em!important}
-html[data-phone].rot90 #bossbar{top:8px!important;width:min(48%,460px)!important}
-html[data-phone].rot90 #health{top:10px!important;left:16px!important;width:min(28%,250px)!important}
-html[data-phone].rot90 #wave{top:10px!important}
-html[data-phone].rot90 #loadout{bottom:8px!important;left:16px!important;transform:none!important;gap:3px!important}
-html[data-phone].rot90 #loadout>div{height:24px!important;width:24px!important;font-size:9px!important}
-html[data-phone].rot90 #box:has(.cards){padding:8px 16px!important;max-width:96%!important;max-height:94%!important}
-html[data-phone].rot90 #box:has(.cards) h2{font-size:16px!important;margin:2px 0 8px!important}
-html[data-phone].rot90 #box:has(.cards) .cards{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:12px!important;width:100%!important}
-html[data-phone].rot90 #box:has(.cards) .card{width:auto!important;min-height:215px!important;display:flex!important;flex-direction:column!important}
-html[data-phone].rot90 #box:has(.cards) .card-in{padding:10px 12px 6px!important;gap:4px!important}
-html[data-phone].rot90 #box:has(.cards) .card .jedi-ico{width:32px!important;height:32px!important}
-html[data-phone].rot90 #box:has(.cards) .card b{font-size:14px!important}
-html[data-phone].rot90 #box:has(.cards) .card span{font-size:11.5px!important;line-height:1.35!important}
-html[data-phone].rot90 #box:has(.cards) .card strong{display:block!important;font-size:10px!important}
-html[data-phone].rot90 #box:has(.cards) .card-pick{margin:0 12px 8px!important;padding:5px 10px!important;font-size:11px!important}
 /* ===== STAR WARS JEDI: SURVIVOR DATABANK UNIFIED UI (Desktop + Mobile Landscape) ===== */
 :root{--gold:#e6d19e;--gold-hi:#fff4d6;--gold-line:rgba(230,209,158,.38);--slate-line:rgba(220,230,244,.18)}
 
@@ -335,12 +302,13 @@ body:has(#bossbar:not([hidden])) #wave{top:1.3vh!important;left:auto!important;r
 #home #bay .mc-fi{fill:none;stroke:rgba(230,209,158,0);stroke-width:1;vector-effect:non-scaling-stroke;transition:stroke .25s}
 #home #bay .mech-card[aria-pressed=true] .mc-fo{stroke:var(--gold-hi);stroke-width:2.2}
 #home #bay .mech-card[aria-pressed=true] .mc-fi{stroke:rgba(230,209,158,.44)}
-#home #bay .mc-top{position:absolute;left:14px;right:14px;top:11px;z-index:6;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
-#home #bay .mc-top small{font-size:11px;letter-spacing:.22em;color:rgba(230,209,158,.76);font-weight:600}
+#home #bay .mech-card:before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(4,8,15,.68) 0%,transparent 26%,transparent 62%,rgba(4,8,15,.82) 100%)}
+#home #bay .mc-top{position:absolute;left:14px;right:14px;top:11px;z-index:6;display:flex;align-items:center;justify-content:space-between;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.96)}
+#home #bay .mc-top small{font-size:11px;letter-spacing:.22em;color:rgba(230,209,158,.86);font-weight:600}
 #home #bay .mech-card[aria-pressed=true] .mc-top small{color:var(--gold-hi)}
-#home #bay .mc-role{font-size:11px;letter-spacing:.14em;color:rgba(220,230,244,.66)}
-#home #bay .mech-card[aria-pressed=true] .mc-role{color:var(--gold)}
-#home #bay .mc-bot{position:absolute;left:16px;right:20px;bottom:14px;z-index:6;pointer-events:none}
+#home #bay .mc-role{font-size:11px;letter-spacing:.14em;color:rgba(236,242,252,.84);font-weight:600}
+#home #bay .mech-card[aria-pressed=true] .mc-role{color:var(--gold-hi)}
+#home #bay .mc-bot{position:absolute;left:16px;right:20px;bottom:14px;z-index:6;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.96)}
 #home #bay .mc-en{font-size:clamp(15px,1.5vw,22px);font-weight:700;letter-spacing:.16em;color:rgba(244,240,232,.76);line-height:1.05}
 #home #bay .mech-card[aria-pressed=true] .mc-en{color:#fff;text-shadow:0 2px 16px rgba(230,209,158,.32)}
 #home #bay .mc-cn-row{display:flex;align-items:center;gap:8px;margin-top:4px}
@@ -410,6 +378,55 @@ body:has(#bossbar:not([hidden])) #wave{top:1.3vh!important;left:auto!important;r
  #box:has(.cards) .card strong{font-size:10px!important;padding-top:.25rem!important}
  #box:has(.cards) .card-pick{margin:0 .85rem .6rem 1rem!important;padding:5px 10px!important;font-size:11px!important}
 }
+
+/* --- 6. TRUE FORCED-LANDSCAPE 90-DEGREE LOCK (Placed LAST to override all desktop/vh rules & respect iPhone Dynamic Island!) --- */
+html[data-phone].rot90{width:100%;height:100%;overflow:hidden;--rot-l:max(54px,env(safe-area-inset-top,54px));--rot-r:max(26px,env(safe-area-inset-bottom,26px));--rot-t:max(10px,env(safe-area-inset-right,10px));--rot-b:max(10px,env(safe-area-inset-left,10px))}
+html[data-phone].rot90 body{position:fixed!important;top:0!important;left:100vw!important;width:100vh!important;height:100vw!important;transform-origin:0 0!important;transform:rotate(90deg)!important;overflow:hidden!important}
+html[data-phone].rot90 :is(.full,#world,#ink,#cosmos,#home,#hud,#modal,#tools){position:absolute!important}
+html[data-phone].rot90 #tools{right:var(--rot-r)!important;top:var(--rot-t)!important;z-index:30!important}
+html[data-phone].rot90 #home .stats,html[data-phone].rot90 #home #tag,html[data-phone].rot90 #home .subtitle,html[data-phone].rot90 #home #bay .mc-route{display:none!important}
+html[data-phone].rot90 #home .bar{top:var(--rot-t)!important;left:var(--rot-l)!important;font-size:13px!important;z-index:12!important}
+html[data-phone].rot90 #home #intro{position:absolute!important;top:calc(var(--rot-t) + 28px)!important;right:var(--rot-r)!important;bottom:calc(var(--rot-b) + 8px)!important;left:var(--rot-l)!important;transform:none!important;width:auto!important;max-width:none!important;margin:0!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:8px!important}
+html[data-phone].rot90 #home h1{font-size:17px!important;letter-spacing:.18em!important;line-height:1.1!important;flex:0 0 auto!important;margin:0!important}
+html[data-phone].rot90 #home .brief{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;margin:0!important;padding:0!important;width:100%!important}
+html[data-phone].rot90 #home #bay{flex:1 1 auto!important;height:100%!important;min-height:0!important;width:100%!important;max-width:780px!important;gap:12px!important;margin:0 auto!important}
+html[data-phone].rot90 #home #bay .mc-top{left:10px!important;right:10px!important;top:8px!important}
+html[data-phone].rot90 #home #bay .mc-top small,html[data-phone].rot90 #home #bay .mc-role{font-size:11px!important}
+html[data-phone].rot90 #home #bay .mc-bot{left:12px!important;right:14px!important;bottom:10px!important}
+html[data-phone].rot90 #home #bay .mc-en{font-size:16px!important;letter-spacing:.12em!important}
+html[data-phone].rot90 #home #bay .mc-cn-row h3{font-size:16px!important;letter-spacing:.16em!important}
+html[data-phone].rot90 #home #intro .actions{position:static!important;flex:0 0 auto!important;transform:none!important;width:100%!important;max-width:780px!important;margin:0 auto!important;gap:10px!important;z-index:20!important}
+html[data-phone].rot90 #home #intro .actions button{height:42px!important;font-size:14px!important;letter-spacing:.15em!important}
+/* Combat HUD in rot90 (Dynamic Island safe-area & non-overlapping right-thumb arc) */
+html[data-phone].rot90 #hud{--sz:54px}
+html[data-phone].rot90 #hud .virtual{width:104px!important;height:104px!important}
+html[data-phone].rot90 #hud #movePad{left:calc(var(--rot-l) + 16px)!important;bottom:calc(var(--rot-b) + 28px)!important}
+html[data-phone].rot90 #hud #lookPad{right:calc(var(--rot-r) + 16px)!important;bottom:calc(var(--rot-b) + 16px)!important;left:auto!important}
+html[data-phone].rot90 #hud #touch{width:54px!important;height:54px!important;right:calc(var(--rot-r) + 138px)!important;bottom:calc(var(--rot-b) + 14px)!important;left:auto!important}
+html[data-phone].rot90 #hud #act{width:64px!important;height:64px!important;right:calc(var(--rot-r) + 132px)!important;bottom:calc(var(--rot-b) + 84px)!important;left:auto!important}
+html[data-phone].rot90 #hud #ult{width:58px!important;height:58px!important;right:calc(var(--rot-r) + 38px)!important;bottom:calc(var(--rot-b) + 134px)!important;left:auto!important}
+html[data-phone].rot90 #bossbar{top:var(--rot-t)!important;width:min(46%,420px)!important}
+html[data-phone].rot90 #health{top:var(--rot-t)!important;left:var(--rot-l)!important;width:min(28%,235px)!important}
+html[data-phone].rot90 #sector{top:calc(var(--rot-t) + 74px)!important;left:var(--rot-l)!important}
+html[data-phone].rot90 #wave{top:var(--rot-t)!important}
+html[data-phone].rot90 body:has(#bossbar:not([hidden])) #wave{right:calc(var(--rot-r) + 108px)!important;top:var(--rot-t)!important}
+html[data-phone].rot90 #loadout{bottom:var(--rot-b)!important;left:var(--rot-l)!important;transform:none!important;gap:3px!important}
+html[data-phone].rot90 #loadout>div{height:24px!important;width:24px!important;font-size:9px!important}
+html[data-phone].rot90 #box:has(.titans){padding:10px 14px!important;max-width:calc(100% - var(--rot-l) - var(--rot-r))!important;max-height:94%!important}
+html[data-phone].rot90 .titans{grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
+html[data-phone].rot90 .titan canvas{height:68px!important}
+html[data-phone].rot90 .titan span{font-size:9px!important;margin:2px 6px!important}
+html[data-phone].rot90 .titan small,html[data-phone].rot90 .titan b{font-size:10px!important;margin-left:6px!important}
+html[data-phone].rot90 #box:has(.cards){padding:8px 14px!important;max-width:calc(100% - var(--rot-l) - var(--rot-r))!important;max-height:94%!important}
+html[data-phone].rot90 #box:has(.cards) h2{font-size:16px!important;margin:2px 0 8px!important}
+html[data-phone].rot90 #box:has(.cards) .cards{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:12px!important;width:100%!important}
+html[data-phone].rot90 #box:has(.cards) .card{width:auto!important;min-height:215px!important;display:flex!important;flex-direction:column!important}
+html[data-phone].rot90 #box:has(.cards) .card-in{padding:10px 12px 6px!important;gap:4px!important}
+html[data-phone].rot90 #box:has(.cards) .card .jedi-ico{width:32px!important;height:32px!important}
+html[data-phone].rot90 #box:has(.cards) .card b{font-size:14px!important}
+html[data-phone].rot90 #box:has(.cards) .card span{font-size:11.5px!important;line-height:1.35!important}
+html[data-phone].rot90 #box:has(.cards) .card strong{display:block!important;font-size:10px!important}
+html[data-phone].rot90 #box:has(.cards) .card-pick{margin:0 12px 8px!important;padding:5px 10px!important;font-size:11px!important}
 </style>
 <body>
 <canvas class="full" id="cosmos"></canvas><canvas id="world"></canvas><canvas id="ink"></canvas>
