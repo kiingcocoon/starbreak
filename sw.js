@@ -1,4 +1,4 @@
-const build='b283ea629f8b54',key='mf-starbreak-'+build;
+const build='68b39448bf51d8',key='mf-starbreak-'+build;
 const href=s=>new URL(s,self.registration.scope).href;
 const root=href('./'),assets=['manifest.webmanifest','mark-180.png','mark-192.png','mark-512.png'].map(href);
 const files=[root,...assets];
