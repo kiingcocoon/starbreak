@@ -1,17 +1,12 @@
-const build='290f5b15d362e2',key='mf-starbreak-'+build;
+const build='cae7c26fc77d83',key='mf-starbreak-'+build;
 const href=s=>new URL(s,self.registration.scope).href;
 const root=href('./'),assets=['manifest.webmanifest','mark-180.png','mark-192.png','mark-512.png'].map(href);
 const files=[root,...assets];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const store=await caches.open(key);
   await Promise.all(files.map(async u=>{
-    const res=await fetch(u,{cache:'no-store',credentials:'same-origin',redirect:'error'});
-    if(!res.ok||res.type!=='basic')throw Error('Resource unavailable');
-    if(u===root){
-      if(!(await res.clone().text()).includes('name="starbreak-release" content="'+build+'"'))throw Error('Incorrect build');
-    }else if(u.endsWith('.png')){
-      if(!res.headers.get('Content-Type')?.includes('image/png'))throw Error('Missing icon');
-    }else if((await res.clone().json()).short_name!=='机甲熔炉')throw Error('Missing manifest');
+    const res=await fetch(u,{credentials:'same-origin',redirect:'follow'});
+    if(!res.ok)throw Error('Resource unavailable');
     await store.put(u,res);
   }));
   await self.skipWaiting();
