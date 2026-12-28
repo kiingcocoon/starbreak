@@ -1,4 +1,4 @@
-const build='509842807df7ac',key='mf-starbreak-'+build;
+const build='c2848445971a07',key='mf-starbreak-'+build;
 const href=s=>new URL(s,self.registration.scope).href;
 const root=href('./'),assets=['manifest.webmanifest','mark-180.png','mark-192.png','mark-512.png'].map(href);
 const files=[root,...assets];
@@ -30,7 +30,7 @@ self.addEventListener('fetch',e=>{
  if(!nav&&!assets.includes(url.href))return;
  e.respondWith((async()=>{
   const store=await caches.open(key),saved=await store.match(nav?root:req.url);
-  if(nav&&url.search&&url.searchParams.get('release')!==build){try{const r=await fetch(req,{cache:'no-store'});if(r.ok)return r}catch{}}
+  if(nav&&url.searchParams.has('release')&&url.searchParams.get('release')!==build){try{const r=await fetch(req,{cache:'no-store'});if(r.ok&&r.headers.get('content-type')?.includes('text/html')){const html=await r.clone().text();if(html.includes('name="starbreak-release" content="'+url.searchParams.get('release')+'"'))return r}}catch{}}
   return saved||fetch(req)
  })())
 });
