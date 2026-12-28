@@ -1,12 +1,12 @@
-const build='2965c1179e7b92',key='mf-starbreak-'+build;
+const build='25dc9deddbb8e5',key='mf-starbreak-'+build;
 const href=s=>new URL(s,self.registration.scope).href;
 const root=href('./'),assets=['manifest.webmanifest','mark-180.png','mark-192.png','mark-512.png'].map(href);
 const files=[root,...assets];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const store=await caches.open(key);
   await Promise.all(files.map(async u=>{
-    const res=await fetch(u,{cache:'reload',credentials:'same-origin',redirect:'follow'});
-    if(u===root&&!(await res.clone().text()).includes('content="'+build+'"'))throw Error('Release pending');if(!res.ok)throw Error('Resource unavailable');
+    const res=await fetch(u,{credentials:'same-origin',redirect:'follow'});
+    if(!res.ok)throw Error('Resource unavailable');
     await store.put(u,res);
   }));
   await self.skipWaiting();
