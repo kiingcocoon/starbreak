@@ -89,10 +89,23 @@ def build_pbr_material():
 
     assert img_diff is not None, "Missing diffuse texture inside 二号机.fbx!"
 
-    # Save optimized 2K JPEGs for Diffuse and Normal
+    # Grade basecolor: pull washed-out pure white down to sleek tactical titanium-silver alloy
+    # and deepen blue armor panels so metallic specular reflections pop cleanly!
+    raw_bc = _img_to_np(img_diff)
+    rgb_bc = np.clip(raw_bc[:, :, :3], 0.0, 1.0)
+    # Deepen luminance/midtones (power 1.38 * 0.86) so white plates become ~0.68-0.74 titanium grey
+    rgb_g = np.power(rgb_bc, 1.38) * 0.86
+    # Slightly enrich cobalt-cerulean blue panels while keeping titanium panels cool neutral
+    blue_mask = np.clip((rgb_bc[:, :, 2] - rgb_bc[:, :, 0] - 0.05) * 3.5, 0.0, 1.0)
+    rgb_g[:, :, 0] = np.clip(rgb_g[:, :, 0] * (1.0 - 0.20 * blue_mask), 0.0, 1.0)
+    rgb_g[:, :, 1] = np.clip(rgb_g[:, :, 1] * (1.0 - 0.06 * blue_mask), 0.0, 1.0)
+    rgb_g[:, :, 2] = np.clip(rgb_g[:, :, 2] * (1.0 + 0.14 * blue_mask), 0.0, 1.0)
+    graded_bc = np.ones_like(raw_bc)
+    graded_bc[:, :, :3] = rgb_g
+
     bc_tmp = os.path.join(TEX_DIR, "_tmp_k_bc.png")
     bc_jpg = os.path.join(TEX_DIR, "kestrel_basecolor.jpg")
-    _save_np_png(_img_to_np(img_diff), bc_tmp, colorspace='sRGB')
+    _save_np_png(graded_bc, bc_tmp, colorspace='sRGB')
     _pil_png_to_jpeg(bc_tmp, bc_jpg, size=(2048, 2048), quality=88)
     os.remove(bc_tmp)
 
@@ -104,18 +117,18 @@ def build_pbr_material():
         _pil_png_to_jpeg(nm_tmp, nm_jpg, size=(2048, 2048), quality=88)
         os.remove(nm_tmp)
 
-    # Pack 1024x1024 ORM (G=Roughness, B=Metallic)
+    # Pack 1024x1024 ORM (G=Roughness, B=Metallic) — boosted metallic & tighter specular roughness!
     if img_rough is not None:
         img_rough.scale(1024, 1024)
-        rough_arr = _img_to_np(img_rough)[:, :, 0]
+        rough_arr = np.clip(_img_to_np(img_rough)[:, :, 0] * 0.50, 0.15, 0.36)
     else:
-        rough_arr = np.full((1024, 1024), 0.45, dtype=np.float32)
+        rough_arr = np.full((1024, 1024), 0.26, dtype=np.float32)
 
     if img_metal is not None:
         img_metal.scale(1024, 1024)
-        metal_arr = _img_to_np(img_metal)[:, :, 0]
+        metal_arr = np.clip(_img_to_np(img_metal)[:, :, 0] * 1.45 + 0.28, 0.32, 0.92)
     else:
-        metal_arr = np.full((1024, 1024), 0.35, dtype=np.float32)
+        metal_arr = np.full((1024, 1024), 0.65, dtype=np.float32)
 
     orm = np.ones((1024, 1024, 4), dtype=np.float32)
     orm[:, :, 0] = 1.0
@@ -321,8 +334,7 @@ def classify_and_rig(mesh_obj, mat):
     for sgn, s in ((1.0, "L"), (-1.0, "R")):
         hip = rb.add_node(f"Leg_{s}_Hip", (sgn * 0.092, -0.040, 0.510), parent=pelvis, bmeshes=buckets[f"Leg_{s}_Hip"], mat=mat)
         knee = rb.add_node(f"Leg_{s}_Knee", (sgn * 0.106, -0.032, 0.354), parent=hip, bmeshes=buckets[f"Leg_{s}_Knee"], mat=mat)
-        cj_pos = calfjet_pts[s][0] if calfjet_pts[s] else Vector((sgn * 0.111, 0.078, 0.216))
-        rb.add_node(f"CalfJet_{s}", cj_pos, parent=knee)
+        rb.add_node(f"CalfJet_{s}", (sgn * 0.1106, 0.113, 0.192), parent=knee)
         rb.add_node(f"Leg_{s}_Foot", (sgn * 0.153, -0.015, 0.120), parent=knee, bmeshes=buckets[f"Leg_{s}_Foot"], mat=mat)
 
     torso = rb.add_node("Torso", (0.0, -0.025, 0.595), parent=pelvis, bmeshes=buckets["Torso"], mat=mat)
@@ -330,8 +342,7 @@ def classify_and_rig(mesh_obj, mat):
 
     pack = rb.add_node("Backpack", (0.0, 0.060, 0.700), parent=torso, bmeshes=buckets["Backpack"], mat=mat)
     for sgn, s in ((1.0, "L"), (-1.0, "R")):
-        th_pos = thruster_pts[s][0] if thruster_pts[s] else Vector((sgn * 0.071, 0.115, 0.630))
-        rb.add_node(f"Thruster_{s}", th_pos, parent=pack)
+        rb.add_node(f"Thruster_{s}", (sgn * 0.0709, 0.126, 0.615), parent=pack)
         wing = rb.add_node(f"Wing_{s}", (sgn * 0.120, 0.080, 0.770), parent=pack, bmeshes=buckets[f"Wing_{s}"], mat=mat)
         rb.add_node(f"Wing_{s}_Upper", (sgn * 0.150, 0.105, 0.825), parent=wing, bmeshes=buckets[f"Wing_{s}_Upper"], mat=mat)
         rb.add_node(f"Wing_{s}_Lower", (sgn * 0.165, 0.110, 0.740), parent=wing, bmeshes=buckets[f"Wing_{s}_Lower"], mat=mat)

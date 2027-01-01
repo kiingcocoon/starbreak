@@ -129,10 +129,11 @@ def build_repaired_material():
     else:
         shin_mod = 0.0
 
-    # Painted orange/tan (high sat) -> metallic 0.16, roughness ~0.49; gunmetal/steel (low sat) -> metallic 0.68, roughness ~0.41
+    # Crisp metallic PBR: gunmetal/steel high metallic (0.90) & glossy-satin roughness (0.24),
+    # painted orange/tan armor metallic satin lacquer (0.30 metallic, 0.32 roughness)
     is_metal = np.clip((0.16 - sat) / 0.08, 0.0, 1.0)
-    metallic = 0.16 * (1.0 - is_metal) + 0.68 * is_metal
-    roughness = np.clip((0.49 * (1.0 - is_metal) + 0.41 * is_metal) + shin_mod, 0.25, 0.72)
+    metallic = 0.30 * (1.0 - is_metal) + 0.90 * is_metal
+    roughness = np.clip((0.33 * (1.0 - is_metal) + 0.23 * is_metal) + shin_mod, 0.16, 0.50)
 
     orm = np.ones((1024, 1024, 4), dtype=np.float32)
     orm[:, :, 0] = 1.0        # AO placeholder
@@ -332,8 +333,8 @@ def classify_and_rig(mesh_obj, mat):
     rb.add_node("Head", (0.0, 0.045, 0.840), parent=torso, bmeshes=buckets["Head"], mat=mat)
 
     pack = rb.add_node("Backpack", (0.0, 0.140, 0.735), parent=torso, bmeshes=buckets["Backpack"], mat=mat)
-    rb.add_node("Thruster_L", (0.065, 0.215, 0.680), parent=pack)
-    rb.add_node("Thruster_R", (-0.065, 0.215, 0.680), parent=pack)
+    rb.add_node("Thruster_L", (0.054, 0.222, 0.668), parent=pack)
+    rb.add_node("Thruster_R", (-0.054, 0.222, 0.668), parent=pack)
 
     for sgn, s in ((1.0, "L"), (-1.0, "R")):
         sh = rb.add_node(f"Shoulder_{s}", (sgn * 0.175, 0.075, 0.800), parent=torso, bmeshes=buckets[f"Shoulder_{s}"], mat=mat)
