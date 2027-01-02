@@ -229,7 +229,7 @@ def look_at(cam_obj, target_vec):
 def render_with_mech(mech_glb, mech_label, thruster_specs, shots):
     clear_scene()
     scene = bpy.context.scene
-    setup_cycles(scene, width=1200, height=720, samples=24)
+    setup_cycles(scene, width=1200, height=720, samples=18)
     build_space_world(scene)
     add_distant_golden_hub()
     add_scene_lights()
