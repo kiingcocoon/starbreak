@@ -124,12 +124,13 @@ def add_scene_lights():
     - Warm golden directional sunlight from space (casting crisp specular rims across bay & mech)
     - Cool cyan bounce along the outdoor catapult runway."""
     area_lights = [
-        ("BayStrip_Rear", (0.0, 7.0, 19.5), (5, 0, 0), 14000, (0.90, 0.95, 1.0), 14.0, 1.2),
-        ("BayStrip_Mid", (0.0, -4.0, 19.5), (0, 0, 0), 14000, (0.88, 0.94, 1.0), 14.0, 1.2),
-        ("BayStrip_Mouth", (0.0, -16.0, 19.5), (-10, 0, 0), 12000, (0.78, 0.92, 1.0), 14.0, 1.2),
-        ("MechHeroKey", (7.5, 4.5, 8.5), (55, 0, 118), 5500, (1.0, 0.88, 0.72), 4.0, 3.0),
-        ("MechCyanRim", (-5.5, -10.5, 6.0), (-68, 0, -28), 5000, (0.28, 0.86, 1.0), 4.5, 3.0),
-        ("RunwayOverviewFill", (30.0, -85.0, 55.0), (42, 0, 55), 180000, (0.78, 0.88, 1.0), 30.0, 30.0),
+        ("BayStrip_Rear", (0.0, 7.0, 19.5), (5, 0, 0), 15000, (0.90, 0.95, 1.0), 14.0, 1.2),
+        ("BayStrip_Mid", (0.0, -4.0, 19.5), (0, 0, 0), 15000, (0.88, 0.94, 1.0), 14.0, 1.2),
+        ("BayStrip_Mouth", (0.0, -16.0, 19.5), (-10, 0, 0), 13000, (0.78, 0.92, 1.0), 14.0, 1.2),
+        ("MechHeroKey", (7.5, 4.5, 8.5), (55, 0, 118), 5800, (1.0, 0.88, 0.72), 4.0, 3.0),
+        ("MechCyanRim", (-5.5, -10.5, 6.0), (-68, 0, -28), 5200, (0.28, 0.86, 1.0), 4.5, 3.0),
+        ("RunwayOverviewFill", (48.0, -65.0, 62.0), (40, 0, 48), 260000, (0.80, 0.90, 1.0), 38.0, 38.0),
+        ("StationHullKey", (62.0, 26.0, 48.0), (52, 0, 115), 220000, (1.0, 0.90, 0.78), 32.0, 24.0),
     ]
     for name, loc, rot_deg, energy, color, sx, sy in area_lights:
         ld = bpy.data.lights.new(name=name, type="AREA")
@@ -275,8 +276,10 @@ def main():
         [
             # 1. Heroic Version-1 rear 3/4 launch angle: mech ~half size in grand bay, long 168m runway & 4 spaced rings!
             ("rear_launch", (-7.6, 13.5, 5.2), (1.2, -38.0, 5.6), 26.0, "launch-bay-rear-vanguard.png"),
-            # 2. High 3/4 architectural overview showing full indoor hangar -> 146m outdoor runway -> 4 widely spaced rings
-            ("overview", (88.0, 22.0, 58.0), (0.0, -74.0, 6.0), 25.0, "launch-bay-overview.png"),
+            # 2. Architectural detail shot: LaunchSled + blast deflector + pipes + warm control room + first coil gate!
+            ("closeup_detail", (-8.8, 7.2, 4.4), (5.5, -12.0, 5.0), 32.0, "launch-bay-closeup-detail.png"),
+            # 3. High 3/4 architectural overview showing sculpted station hull -> 146m outdoor runway -> 4 widely spaced rings
+            ("overview", (94.0, 28.0, 58.0), (0.0, -72.0, 8.0), 25.0, "launch-bay-overview.png"),
         ],
     )
 
